@@ -1,0 +1,8 @@
+/* 시안 v7 c.html 의 리셋과 전역 규칙. 두 화면 공용. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#131315}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+button{font:inherit;color:inherit;cursor:pointer}
+#root{height:100%}
+:focus-visible{outline:2px solid var(--blue-hi);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

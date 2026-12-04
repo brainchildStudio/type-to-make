@@ -1,0 +1,9 @@
+/* 시안 v7 c.html 의 :root 토큰 그대로. 두 화면 공용. */
+:root{--sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,'Pretendard Variable',Pretendard,monospace;
+--ink:#e4e4e7;--ink2:#a4a4ae;--dim:#8f8f99;--line:rgba(255,255,255,.07);
+--well:#08080a;--plate:#101013;
+--blue:#4da6ff;--blue-hi:#6cc1ff;--amber:#ffb44c;--amber-hi:#ffc46b;--em:#34d399;
+--lit:linear-gradient(180deg,#1a74ff 0%,#0a54e0 100%);
+--sh:0 28px 58px -12px rgba(0,0,0,.82),0 14px 26px -8px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 1px rgba(0,0,0,.55);
+--sh2:0 16px 34px -10px rgba(0,0,0,.75),0 6px 14px -6px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1),inset 0 -1px 1px rgba(0,0,0,.55);
+--term-ink:#e4e4e7;--term-dim:#9a9aa4;--term-hi:#fff;--term-prompt:#ffb44c;--term-key:#ffc46b;--term-ul:rgba(255,180,76,.45);--term-ok:#34d399;--term-warn:#ffb44c}

@@ -1,5 +1,92 @@
-import { expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
+import { CHAPTERS, GUIDES, SCREEN_META, TODO, guideOf } from './content'
+import { installShortcuts } from './state/shortcuts'
+import { createAppStore, readInitialView } from './state/store'
 
-test('smoke', () => {
-  expect(1 + 1).toBe(2)
+describe('콘텐츠', () => {
+  test('장은 여섯 개이고 번호가 1부터 이어짐', () => {
+    expect(CHAPTERS).toHaveLength(6)
+    expect(CHAPTERS.map((c) => c.n)).toEqual([1, 2, 3, 4, 5, 6])
+    expect(GUIDES).toHaveLength(6)
+    expect(SCREEN_META).toHaveLength(7)
+  })
+
+  test('각 장은 필수 필드를 가짐', () => {
+    for (const c of CHAPTERS) {
+      for (const key of ['dir', 't', 's', 'd', 'cat'] as const) expect(c[key]).toBeTruthy()
+      expect(c.pts).toHaveLength(3)
+    }
+  })
+
+  test('3장 설치 명령은 시안의 6단계와 같음', () => {
+    const steps = guideOf(3)!.steps.map((s) => [s.title, s.cmd])
+    expect(steps).toEqual([
+      ['준비물 확인 (npm 으로 설치할 때)', 'node --version'],
+      ['Claude Code 설치', 'curl -fsSL https://claude.ai/install.sh | bash'],
+      ['Codex 설치', 'npm i -g @openai/codex'],
+      ['Gemini CLI 설치', 'npm install -g @google/gemini-cli'],
+      ['설치 확인', 'claude --version'],
+      ['첫 실행, 브라우저 로그인 시작', 'claude'],
+    ])
+  })
+
+  test('체크리스트는 여섯 항목', () => {
+    expect(TODO.map((t) => t.key)).toEqual(['found', 'help', 'ls', 'mkdir', 'claude', 'open'])
+  })
+})
+
+describe('스토어', () => {
+  test('?view=plain 을 읽고, 없으면 저장값, 그것도 없으면 play', () => {
+    expect(readInitialView('?view=plain', null)).toBe('plain')
+    expect(readInitialView('?view=play', 'plain')).toBe('play')
+    expect(readInitialView('', 'plain')).toBe('plain')
+    expect(readInitialView('?view=x', null)).toBe('play')
+  })
+
+  test('장 이동과 읽음 표시', () => {
+    const s = createAppStore()
+    expect(s.getState().chapter).toBe(0)
+    s.openChapter(3)
+    s.openChapter(3)
+    expect(s.getState().chapter).toBe(3)
+    expect(s.getState().seen).toEqual([3])
+    s.setChapter(9)
+    expect(s.getState().chapter).toBe(0)
+  })
+
+  test('보기 전환은 저장 훅을 부르고 구독자에게 알림', () => {
+    const onViewChange = vi.fn()
+    const s = createAppStore({}, { onViewChange })
+    const l = vi.fn()
+    s.subscribe(l)
+    s.toggleView()
+    expect(s.getState().view).toBe('plain')
+    expect(onViewChange).toHaveBeenCalledWith('plain')
+    expect(l).toHaveBeenCalledTimes(1)
+  })
+
+  test('조명, 소리, 체크', () => {
+    const s = createAppStore()
+    expect(s.getState().sound).toBe(false)
+    s.toggleNight()
+    expect(s.getState().night).toBe(true)
+    expect(s.getState().done).toEqual(['found'])
+    s.check('help')
+    s.toggleCheck('found')
+    expect(s.getState().done).toEqual(['help'])
+  })
+
+  test('단축키: ⌥V 는 두 화면, ⌥D 는 놀이 화면에서만', () => {
+    const s = createAppStore()
+    let handler: (e: Event) => void = () => {}
+    const target = { addEventListener: (_: string, h: (e: Event) => void) => (handler = h), removeEventListener: () => {} }
+    installShortcuts(s, target)
+    const key = (code: string) => handler({ code, altKey: true, preventDefault() {} } as unknown as Event)
+    key('KeyD')
+    expect(s.getState().night).toBe(true)
+    key('KeyV')
+    expect(s.getState().view).toBe('plain')
+    key('KeyD')
+    expect(s.getState().night).toBe(true)
+  })
 })

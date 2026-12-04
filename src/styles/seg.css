@@ -1,0 +1,10 @@
+/* 「놀이 · 일반」 세그먼트 토글. 시안 .seg 규칙 모음. body[data-view] 는 App 이 맞춘다. */
+.seg{position:fixed;top:3px;right:12px;z-index:960;display:flex;gap:3px;padding:3px;height:28px;border-radius:12px;background:#050506;box-shadow:inset 0 2px 5px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.08)}
+.seg button{border:0;padding:0 13px;border-radius:9px;background:none;font:600 12px var(--sans);color:#9a9aa4;letter-spacing:.02em;transition:color .15s,transform .1s}
+.seg button:hover{color:#fff}
+.seg button.on{color:#fff;background:linear-gradient(180deg,#3898ff 0%,#0b5ef5 55%,#0848c9 100%);border-top:1px solid rgba(185,228,255,.8);box-shadow:0 0 12px rgba(16,114,255,.5),0 2px 4px rgba(0,26,94,.7),inset 0 1px 2px rgba(190,232,255,.45)}
+.seg button:active{transform:translateY(1px)}
+.seg{transition:top .26s cubic-bezier(.3,.7,.3,1),right .26s cubic-bezier(.3,.7,.3,1)}
+body[data-view=plain] .seg{top:15px;right:20px}
+@media (max-width:1280px){body[data-view=plain] .seg{top:18px;right:20px}}
+@media (max-width:720px){body[data-view=plain] .seg{top:18px;right:18px}}
