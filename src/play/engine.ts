@@ -68,6 +68,18 @@ interface Session {
   arranged: boolean
   nid: number
   trashed: number
+  /** 창 배치. 일반 화면에 다녀와도 위치·크기·닫힘·작게 줄임이 이어지게 */
+  wins: WinSnap[]
+}
+interface WinSnap {
+  kind: 'term' | 'notes' | 'folder' | 'chap'
+  n?: number
+  geo: [string, string, string, string]
+  z: number
+  min: boolean
+  closed: boolean
+  max: boolean
+  prev?: string
 }
 let session: Session | null = null
 let everMounted = false
@@ -1352,7 +1364,8 @@ export function mountPlay(desk: HTMLElement, store: AppStore): () => void {
   /* ---------- 클릭 위임 ---------- */
   on(desk, 'click', (e) => {
     const t = (e.target as Element).closest<HTMLElement>('[data-cmd],[data-open],[data-term],[data-x],[data-go],[data-noop],[data-trash],[data-read]')
-    if (!t) return
+    // 메모·폴더 창 자신도 data-x 를 달고 있다. 창 안을 누른 것(닫기 단추 포함)은 독 단추가 아니다
+    if (!t || t.classList.contains('win')) return
     // 「N장 읽기」: 그 장의 자세한 본문이 있는 일반 화면으로 넘긴다
     if (t.dataset.read) {
       store.openChapter(Number(t.dataset.read))
@@ -1438,6 +1451,61 @@ export function mountPlay(desk: HTMLElement, store: AppStore): () => void {
     ttm.ready = true
   }
 
+  /* ---------- 창 배치 저장·되살리기 ---------- */
+  function snapOf(el: HTMLElement, kind: WinSnap['kind'], n?: number): WinSnap {
+    return {
+      kind,
+      n,
+      geo: [el.style.left, el.style.top, el.style.width, el.style.height],
+      z: +el.style.zIndex || 0,
+      min: !!el.dataset.min,
+      closed: !!el.dataset.closed,
+      max: el.classList.contains('max'),
+      prev: el.dataset.prev,
+    }
+  }
+  function snapWins(): WinSnap[] {
+    const list: WinSnap[] = [snapOf(termEl, 'term')]
+    extras.forEach((el, k) => list.push(snapOf(el, k as 'notes' | 'folder')))
+    chaps.forEach((el, n) => list.push(snapOf(el, 'chap', n)))
+    return list
+  }
+  function applySnap(el: HTMLElement, w: WinSnap) {
+    // 폰 폭에서는 창 배치를 CSS 가 정하므로 크기·위치는 옮기지 않는다
+    if (!mobile()) {
+      const [l, t, wd, h] = w.geo
+      Object.assign(el.style, { left: l, top: t, width: wd, height: h })
+      el.classList.toggle('max', w.max)
+      if (w.prev) el.dataset.prev = w.prev
+    }
+    el.classList.remove('pop')
+    if (w.closed) {
+      el.dataset.closed = '1'
+      el.style.display = 'none'
+    } else if (w.min) {
+      el.dataset.min = '1'
+      el.style.display = 'none'
+    }
+  }
+  function restoreWins(list: WinSnap[]) {
+    for (const w of list) {
+      if (w.kind === 'term') applySnap(termEl, w)
+      else if (w.kind === 'chap') {
+        if (w.n && openChap(w.n)) applySnap(chaps.get(w.n)!, w)
+      } else applySnap(openExtra(w.kind), w)
+    }
+    // 겹침 순서도 그대로
+    list
+      .filter((w) => !w.min && !w.closed)
+      .sort((a, b) => a.z - b.z)
+      .forEach((w) => {
+        const el = w.kind === 'term' ? termEl : w.kind === 'chap' ? chaps.get(w.n!) : extras.get(w.kind)
+        if (el) front(el)
+      })
+    refocus()
+    syncDock()
+  }
+
   /* ---------- 시작 ---------- */
   const ttm: { ready: boolean; run?: (c: string) => void } = { ready: false }
   ;(window as unknown as { __ttm?: typeof ttm }).__ttm = ttm
@@ -1484,7 +1552,8 @@ export function mountPlay(desk: HTMLElement, store: AppStore): () => void {
     layoutAll(false)
   }
   syncDock()
-  if (!mobile()) {
+  if (session?.wins) restoreWins(session.wins)
+  else if (!mobile()) {
     const W = innerWidth
     const H = innerHeight
     openExtra('notes', [W * 0.66, H < 800 ? 48 : H * 0.13])
@@ -1526,7 +1595,7 @@ export function mountPlay(desk: HTMLElement, store: AppStore): () => void {
   /* ---------- 해제 ---------- */
   return () => {
     if (introDone) {
-      session = { outHTML: out.innerHTML, hist: [...hist], hintGone: $('#hint').classList.contains('gone'), items: items.map((i) => ({ ...i })), arranged, nid, trashed }
+      session = { outHTML: out.innerHTML, hist: [...hist], hintGone: $('#hint').classList.contains('gone'), items: items.map((i) => ({ ...i })), arranged, nid, trashed, wins: snapWins() }
     } else session = null
     dead = true
     ac.abort()
