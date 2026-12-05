@@ -1,0 +1,16 @@
+{
+  "name": "type-to-make",
+  "short_name": "type-to-make",
+  "description": "AI 를 터미널로 쓰는 법, 완전 처음이라면 여기서 시작",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101013",
+  "theme_color": "#101013",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
