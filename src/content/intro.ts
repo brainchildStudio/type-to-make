@@ -74,7 +74,7 @@ export const INTRO_COMMANDS: [cmd: string, desc: string][] = [
   ['ls', '여섯 장 목록 보기'],
   ['open 1', '1장 열기'],
   ['mkdir 연습', '바탕화면에 폴더 만들기'],
-  ['claude "바탕화면 정리해 줘"', 'AI 도구에 정리 맡기기, 흉내'], // 시안용 값
+  ['claude "바탕화면 정리해 줘"', 'AI 도구에 정리 맡기기, 흉내'],
   ['ui', '일반 화면으로 바꾸기'],
   ['play', '놀이 화면으로 돌아오기'],
 ]

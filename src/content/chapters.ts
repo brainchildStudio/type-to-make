@@ -313,11 +313,12 @@ export interface ScreenMeta {
 }
 
 export const SCREEN_META: ScreenMeta[] = [
-  { minutes: 5, level: '입문', tools: ['공통', '공통', '공통'] }, // 시안용 값
-  { minutes: 8, level: '입문', tools: ['공통', '공통', '공통'] }, // 시안용 값
-  { minutes: 8, level: '입문', tools: ['다룸', '다룸', '다룸'] }, // 시안용 값
-  { minutes: 10, level: '보통', tools: ['다룸', '다룸', '다룸'] }, // 시안용 값
-  { minutes: 5, level: '입문', tools: ['다룸', '다룸', '다룸'] }, // 시안용 값
-  { minutes: 10, level: '보통', tools: ['다룸', '다룸', '다룸'] }, // 시안용 값
-  { minutes: 10, level: '보통', tools: ['다룸', '다룸', '다룸'] }, // 시안용 값
+  // 걸리는 시간 = 본문 읽기(약 400자/분) + 명령 단계마다 1~2분. 설치는 내려받기·로그인 몫을 더함.
+  { minutes: 5, level: '입문', tools: ['공통', '공통', '공통'] },
+  { minutes: 5, level: '입문', tools: ['공통', '공통', '공통'] },
+  { minutes: 5, level: '입문', tools: ['다룸', '다룸', '다룸'] },
+  { minutes: 15, level: '보통', tools: ['다룸', '다룸', '다룸'] },
+  { minutes: 10, level: '입문', tools: ['다룸', '다룸', '다룸'] },
+  { minutes: 15, level: '보통', tools: ['다룸', '다룸', '다룸'] },
+  { minutes: 15, level: '보통', tools: ['다룸', '다룸', '다룸'] },
 ]
