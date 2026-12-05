@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, test } from 'vitest'
-import { CHAPTERS, INTRO } from '../content'
+import { CHAPTERS, GUIDES, INTRO } from '../content'
 import { appStore } from '../state'
 import PlainScreen from './PlainScreen'
 import { searchChapters } from './Search'
@@ -27,5 +27,38 @@ describe('일반 화면', () => {
     expect(searchChapters('')).toHaveLength(6)
     expect(searchChapters('로그인').map((c) => c.n)).toEqual([3])
     expect(searchChapters('없는낱말')).toHaveLength(0)
+  })
+})
+
+describe('장별 본문 데이터', () => {
+  const sentences = (t: string) => t.split(/(?<=[.!?])\s+/)
+  test('장마다 소제목 수와 같은 본문, 빈 문단 없음', () => {
+    CHAPTERS.forEach((c, i) => {
+      const g = GUIDES[i]
+      expect(g.sections).toHaveLength(3)
+      expect(g.sections).toHaveLength(c.pts.length)
+      for (const sec of g.sections) {
+        expect(sec.summary.trim()).not.toBe('')
+        expect(sec.paras.length).toBeGreaterThanOrEqual(2)
+        expect(sec.paras.length).toBeLessThanOrEqual(4)
+        for (const p of sec.paras) expect(p.trim()).not.toBe('')
+      }
+      for (const st of g.steps) expect(st.why?.trim()).toBeTruthy()
+    })
+  })
+
+  test('em-dash 와 해요체, 한다체 끝맺음이 없음', () => {
+    const texts = GUIDES.flatMap((g) => [
+      ...g.sections.flatMap((s) => [s.summary, ...s.paras, ...(s.example ? [s.example.note] : [])]),
+      ...g.steps.map((st) => st.why ?? ''),
+    ])
+    for (const t of texts) {
+      expect(t).not.toContain('—')
+      for (const sen of sentences(t)) {
+        expect(sen).not.toMatch(/요\.$/)
+        expect(sen).not.toMatch(/다\.$/)
+      }
+      expect(t).not.toMatch(/요$/)
+    }
   })
 })

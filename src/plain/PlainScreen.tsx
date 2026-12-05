@@ -196,13 +196,36 @@ export default function PlainScreen() {
                 <p className="plab">{PLAIN.previewLabel}</p>
                 <div className="pgrid">
                   {c.pts.map((x, i) => (
-                    <div key={x} className="pcd">
+                    <button key={x} type="button" className="pcd" onClick={() => document.getElementById(`sec-${n}-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
                       <span className="num">{i + 1}</span>
                       <b>{x}</b>
-                      <span className="sub">{PLAIN.coversSub(c.n, c.t)}</span>
+                      <span className="sub">{g.sections[i].summary}</span>
                       <span className="tg">{c.cat}</span>
-                    </div>
+                    </button>
                   ))}
+                </div>
+                <p className="plab">{PLAIN.bodyLabel}</p>
+                <div className="psecs">
+                  {c.pts.map((x, i) => {
+                    const sec = g.sections[i]
+                    return (
+                      <section key={x} className="psec" id={`sec-${n}-${i}`}>
+                        <h3>
+                          <span className="num">{i + 1}</span>
+                          {x}
+                        </h3>
+                        {sec.paras.map((p) => (
+                          <p key={p}>{p}</p>
+                        ))}
+                        {sec.example && (
+                          <div className="pex">
+                            <p className="pnote">{sec.example.note}</p>
+                            <CodeBox cmd={sec.example.cmd} />
+                          </div>
+                        )}
+                      </section>
+                    )
+                  })}
                 </div>
                 <p className="plab">{PLAIN.stuckLabel}</p>
                 <div className="pqs" key={n}>
@@ -225,6 +248,7 @@ export default function PlainScreen() {
                       <span className="num">{i + 1}</span>
                       <div>
                         <b>{s.title}</b>
+                        {s.why && <span className="why">{s.why}</span>}
                         <CodeBox cmd={s.cmd} />
                       </div>
                     </li>

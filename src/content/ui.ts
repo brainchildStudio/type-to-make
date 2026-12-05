@@ -151,7 +151,7 @@ export const PLAIN = {
   stepsLabel: '따라 하기',
   compareFirst: '맥과 윈도우 비교',
   compareTools: '도구별 명령 차이',
-  coversSub: (n: number, title: string) => `${n}장 ${title}에서 다루는 내용`,
+  bodyLabel: '본문',
   /** 개요 패널 */
   progress: {
     head: '진행',
