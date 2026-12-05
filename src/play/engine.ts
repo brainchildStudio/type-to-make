@@ -507,7 +507,7 @@ export function mountPlay(desk: HTMLElement, store: AppStore): () => void {
 <div class="ch-row"><span class="ch-k">${CHAPTER_WINDOW.category}</span><span class="tag">${c.cat}</span></div>
 <details class="ch-prev" open><summary>${CHAPTER_WINDOW.preview}</summary><ul class="ch-pts">${c.pts.map((p) => `<li>${p}</li>`).join('')}</ul>
 <div class="ch-cmd"><span class="ch-cmd-l">${CHAPTER_WINDOW.openCmdLabel}</span><code><span class="ps">${esc(PROMPT)}</span> open ${c.n}</code></div></details>
-<div class="ch-foot"><a class="btn" href="#" data-noop>${CHAPTER_WINDOW.read(c.n)}</a><button class="btn ghost" data-cmd="${CHAPTER_WINDOW.otherCmd}">${CHAPTER_WINDOW.other}</button></div>`
+<div class="ch-foot"><button class="btn" type="button" data-read="${c.n}">${CHAPTER_WINDOW.read(c.n)}</button><button class="btn ghost" data-cmd="${CHAPTER_WINDOW.otherCmd}">${CHAPTER_WINDOW.other}</button></div>`
   }
   const sideHTML = (n: number) =>
     `<p class="side-h">${CHAPTER_WINDOW.sideHead}</p>` +
@@ -1351,8 +1351,14 @@ export function mountPlay(desk: HTMLElement, store: AppStore): () => void {
   })
   /* ---------- 클릭 위임 ---------- */
   on(desk, 'click', (e) => {
-    const t = (e.target as Element).closest<HTMLElement>('[data-cmd],[data-open],[data-term],[data-x],[data-go],[data-noop],[data-trash]')
+    const t = (e.target as Element).closest<HTMLElement>('[data-cmd],[data-open],[data-term],[data-x],[data-go],[data-noop],[data-trash],[data-read]')
     if (!t) return
+    // 「N장 읽기」: 그 장의 자세한 본문이 있는 일반 화면으로 넘긴다
+    if (t.dataset.read) {
+      store.openChapter(Number(t.dataset.read))
+      store.setView('plain')
+      return
+    }
     if (t.hasAttribute('data-noop')) {
       e.preventDefault()
       return
