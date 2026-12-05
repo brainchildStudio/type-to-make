@@ -41,6 +41,10 @@ describe('스토어', () => {
     expect(readInitialView('?view=play', 'plain')).toBe('play')
     expect(readInitialView('', 'plain')).toBe('plain')
     expect(readInitialView('?view=x', null)).toBe('play')
+    // 폰 폭: 처음이면 plain, 놀이를 골라 둔 적 있으면 play, 주소가 정하면 주소대로
+    expect(readInitialView('', null, true)).toBe('plain')
+    expect(readInitialView('', 'play', true)).toBe('play')
+    expect(readInitialView('?view=play', null, true)).toBe('play')
   })
 
   test('장 이동과 읽음 표시', () => {

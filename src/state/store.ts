@@ -21,12 +21,16 @@ export interface AppState {
 /** 시안이 view 를 저장하던 localStorage 키 */
 export const VIEW_STORAGE_KEY = 'ttm-view'
 
-/** 시안 규칙: ?view=plain|play 가 먼저, 없으면 저장값이 plain 일 때만 plain, 아니면 play */
-export function readInitialView(search: string, saved: string | null): View {
+/** ?view=plain|play 가 먼저, 다음은 저장값, 둘 다 없으면 폰 폭(narrow)은 읽기 좋은 plain, 그 밖은 play */
+export function readInitialView(search: string, saved: string | null, narrow = false): View {
   const q = new URLSearchParams(search).get('view')
   if (q === 'plain' || q === 'play') return q
-  return saved === 'plain' ? 'plain' : 'play'
+  if (saved === 'plain' || saved === 'play') return saved
+  return narrow ? 'plain' : 'play'
 }
+
+/** 일반 화면 CSS 가 폰 배치로 바뀌는 폭과 같게 */
+export const NARROW_QUERY = '(max-width:720px)'
 
 const clampChapter = (n: number) => (Number.isInteger(n) && n >= 0 && n <= CHAPTER_COUNT ? n : 0)
 
@@ -103,7 +107,7 @@ function browserInitial(): Partial<AppState> {
   } catch {
     /* 저장소를 못 쓰는 환경 */
   }
-  return { view: readInitialView(location.search, saved) }
+  return { view: readInitialView(location.search, saved, typeof matchMedia === 'function' && matchMedia(NARROW_QUERY).matches) }
 }
 
 function persistView(view: View) {

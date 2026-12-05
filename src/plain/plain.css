@@ -218,3 +218,14 @@
 .plain .pq[open] summary::after{transform:rotate(-135deg);margin-top:3px}
 .plain .pq summary:hover{color:#fff}
 .plain .pq p{margin:0;padding:0 16px 15px;font-size:14.5px;line-height:1.65;color:var(--ink)}
+
+/* 폰 폭에서만: 실습은 컴퓨터에서 안내 */
+.plain .pphone{display:none}
+@media (max-width:720px){
+.plain .pphone{display:flex;align-items:center;gap:12px;margin:8px 0 14px;padding:12px 14px;border-radius:14px;background:rgba(255,180,76,.08);border:1px solid rgba(255,180,76,.22)}
+.plain .pphone div{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.plain .pphone b{color:#f4f4f5;font-size:14px;font-weight:700}
+.plain .pphone span{color:var(--ink2);font-size:13px;line-height:1.45}
+.plain .pphone-b{flex:none;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,180,76,.35);background:rgba(255,180,76,.12);color:#ffb44c;font-size:13px;font-weight:700;cursor:pointer}
+.plain .pphone-b.done{color:#f4f4f5}
+}

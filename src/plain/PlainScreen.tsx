@@ -181,6 +181,15 @@ export default function PlainScreen() {
             </button>
           </div>
           <div className="pm-body" ref={bodyRef}>
+            {!c && (
+              <div className="pphone" role="note">
+                <div>
+                  <b>{PLAIN.phoneNote.title}</b>
+                  <span>{PLAIN.phoneNote.body}</span>
+                </div>
+                <CopyButton text={typeof location === 'undefined' ? '' : location.origin + '/'} className="pphone-b" label={PLAIN.phoneNote.copy} />
+              </div>
+            )}
             <div className="ptabs" role="tablist">
               {tabs.map(([l, k], i) => (
                 <button key={l} type="button" role="tab" aria-selected={i === tab} className={i === tab ? 'on' : undefined} onClick={() => setTabState({ n, t: i })}>

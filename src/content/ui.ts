@@ -123,6 +123,8 @@ export const SEARCH = {
 
 /** 일반 화면(패널 셋) 라벨 */
 export const PLAIN = {
+  /** 폰 폭에서만 첫 화면 위에 보이는 안내 */
+  phoneNote: { title: '따라 하기는 컴퓨터에서', body: '폰에서는 읽기와 맛보기만 가능. 주소를 복사해 컴퓨터에서 열기', copy: '주소 복사' },
   navAria: '가이드 목차',
   badge: '가이드',
   search: '검색',
