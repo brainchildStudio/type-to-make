@@ -9,7 +9,7 @@ function serviceWorker(): Plugin {
     name: 'ttm-sw',
     apply: 'build',
     generateBundle(_, bundle) {
-      const files = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg',
+      const files = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/favicon-16.png',
         '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png',
         ...Object.keys(bundle).filter((f) => f !== 'index.html').map((f) => '/' + f)]
       const version = createHash('sha1').update(files.join('|')).digest('hex').slice(0, 10)
