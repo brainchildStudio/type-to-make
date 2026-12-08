@@ -20,7 +20,7 @@ export const TERMINAL_UI = {
   title: 'type-to-make 터미널',
   hintBefore: '처음이라면 아래에 ',
   hintCode: 'help',
-  hintAfter: ' 입력',
+  hintAfter: ' 를 입력해 보세요',
   hintButton: 'help 실행',
   hintButtonCmd: 'help',
   screenAria: '터미널 화면',

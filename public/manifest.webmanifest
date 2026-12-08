@@ -1,7 +1,7 @@
 {
   "name": "type-to-make",
   "short_name": "type-to-make",
-  "description": "AI 를 터미널로 쓰는 법, 완전 처음이라면 여기서 시작",
+  "description": "AI 를 터미널로 쓰는 법, 완전 처음이라면 여기서 시작해요",
   "lang": "ko",
   "start_url": "/",
   "scope": "/",

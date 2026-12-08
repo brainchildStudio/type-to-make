@@ -37,21 +37,21 @@ export const NIGHT = {
 
 /** 알림 배너(토스트): [제목, 본문] */
 export const TOAST = {
-  soundUnsupported: ['소리', '이 브라우저는 소리를 지원하지 않음'],
-  sound: (on: boolean) => ['소리', on ? '키 소리 켜짐' : '키 소리 꺼짐'],
-  light: (night: boolean) => ['조명', night ? '방 조명 꺼짐, 키 불빛만 남음' : '방 조명 켜짐'],
+  soundUnsupported: ['소리', '이 브라우저는 소리를 지원하지 않아요'],
+  sound: (on: boolean) => ['소리', on ? '키 소리를 켰어요' : '키 소리를 껐어요'],
+  light: (night: boolean) => ['조명', night ? '방 조명을 껐어요. 키 불빛만 남았어요' : '방 조명을 켰어요'],
   chapterOpened: (n: number, title: string) => [`${n}장 열림`, title],
-  fileInfo: (name: string, isFolder: boolean) => [name, isFolder ? '연습용 폴더라 비어 있음' : '연습용 파일이라 열 내용이 없음'],
-  trashed: (name: string) => ['휴지통', `${name} 옮김`],
-  trashDenyApp: ['휴지통', '터미널은 버릴 수 없음'],
-  trashDenyChapter: ['휴지통', '장 폴더는 안내서의 일부라 버릴 수 없음'],
-  trashEmptied: ['휴지통', '비웠음'],
-  trashAlreadyEmpty: ['휴지통', '비어 있음'],
-  aiTidyDone: (tool: string) => [tool, '바탕화면 정리 완료'],
-  aiMakeDone: (tool: string) => [tool, '폴더와 파일 생성 완료'],
-  folderMade: (name: string) => ['바탕화면', `폴더 '${name}' 생김`],
-  fileMade: (name: string) => ['바탕화면', `파일 '${name}' 생김`],
-  safe: ['안전 안내', '아무것도 지워지지 않았음'],
+  fileInfo: (name: string, isFolder: boolean) => [name, isFolder ? '연습용 폴더라 비어 있어요' : '연습용 파일이라 열 내용이 없어요'],
+  trashed: (name: string) => ['휴지통', `${name} 옮겼어요`],
+  trashDenyApp: ['휴지통', '터미널은 버릴 수 없어요'],
+  trashDenyChapter: ['휴지통', '장 폴더는 안내서의 일부라 버릴 수 없어요'],
+  trashEmptied: ['휴지통', '비웠어요'],
+  trashAlreadyEmpty: ['휴지통', '비어 있어요'],
+  aiTidyDone: (tool: string) => [tool, '바탕화면을 정리했어요'],
+  aiMakeDone: (tool: string) => [tool, '폴더와 파일을 만들었어요'],
+  folderMade: (name: string) => ['바탕화면', `폴더 '${name}' 만들었어요`],
+  fileMade: (name: string) => ['바탕화면', `파일 '${name}' 만들었어요`],
+  safe: ['안전 안내', '아무것도 지워지지 않았어요'],
 } as const
 
 /** 키캡 독 */
@@ -116,7 +116,7 @@ export const DESKTOP_TERMINAL_LABEL = '터미널'
 export const SEARCH = {
   ariaLabel: '장 검색',
   placeholder: '장 검색, 예: 설치, 로그인, 비교',
-  none: '찾는 장이 없음. 다른 낱말로 검색',
+  none: '찾는 장이 없어요. 다른 낱말로 검색해 보세요',
   open: '열기',
   escKey: 'esc',
 } as const
@@ -124,7 +124,7 @@ export const SEARCH = {
 /** 일반 화면(패널 셋) 라벨 */
 export const PLAIN = {
   /** 폰 폭에서만 첫 화면 위에 보이는 안내 */
-  phoneNote: { title: '따라 하기는 컴퓨터에서', body: '폰에서는 읽기와 맛보기만 가능. 주소를 복사해 컴퓨터에서 열기', copy: '주소 복사' },
+  phoneNote: { title: '따라 하기는 컴퓨터에서', body: '폰에서는 읽기와 맛보기만 할 수 있어요. 주소를 복사해 컴퓨터에서 열어 보세요', copy: '주소 복사' },
   navAria: '가이드 목차',
   badge: '가이드',
   search: '검색',
