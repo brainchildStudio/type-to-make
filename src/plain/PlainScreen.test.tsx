@@ -47,18 +47,17 @@ describe('장별 본문 데이터', () => {
     })
   })
 
-  test('em-dash 와 해요체, 한다체 끝맺음이 없음', () => {
+  test('em-dash 와 명사형·한다체 끝맺음이 없고 해요체를 지킴', () => {
     const texts = GUIDES.flatMap((g) => [
       ...g.sections.flatMap((s) => [s.summary, ...s.paras, ...(s.example ? [s.example.note] : [])]),
       ...g.steps.map((st) => st.why ?? ''),
+      ...g.faq.map((x) => x.a),
     ])
     for (const t of texts) {
       expect(t).not.toContain('—')
       for (const sen of sentences(t)) {
-        expect(sen).not.toMatch(/요\.$/)
-        expect(sen).not.toMatch(/다\.$/)
+        expect(sen).not.toMatch(/(다|함|음|됨|임|줌|씀|봄)\.?$/)
       }
-      expect(t).not.toMatch(/요$/)
     }
   })
 })
