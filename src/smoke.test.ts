@@ -18,16 +18,22 @@ describe('콘텐츠', () => {
     }
   })
 
-  test('3장 설치 명령은 시안의 6단계와 같음', () => {
+  test('3장 설치 명령은 5단계', () => {
     const steps = guideOf(3)!.steps.map((s) => [s.title, s.cmd])
     expect(steps).toEqual([
-      ['준비물 확인 (npm 으로 설치할 때)', 'node --version'],
       ['Claude Code 설치', 'curl -fsSL https://claude.ai/install.sh | bash'],
-      ['Codex 설치', 'npm i -g @openai/codex'],
-      ['Gemini CLI 설치', 'npm install -g @google/gemini-cli'],
+      ['Codex 설치', 'curl -fsSL https://chatgpt.com/codex/install.sh | sh'],
+      ['Antigravity CLI 설치', 'curl -fsSL https://antigravity.google/cli/install.sh | bash'],
       ['설치 확인', 'claude --version'],
       ['첫 실행, 브라우저 로그인 시작', 'claude'],
     ])
+  })
+
+  test('옛 Gemini CLI 안내가 남지 않고, 도구 안 줄은 inTool 로 표시됨', () => {
+    const all = JSON.stringify([CHAPTERS, GUIDES])
+    expect(all).not.toMatch(/Gemini CLI|gemini-cli|gemini 명령/)
+    expect(guideOf(4)!.steps.filter((s) => s.inTool).map((s) => s.cmd)).toEqual(['이 폴더에 무엇이 있는지 알려 줘', '/exit'])
+    expect(guideOf(6)!.steps.slice(0, 3).map((s) => s.cmd)).toEqual(['mkdir -p ~/연습', 'cd ~/연습', 'git init'])
   })
 
   test('체크리스트는 여섯 항목', () => {

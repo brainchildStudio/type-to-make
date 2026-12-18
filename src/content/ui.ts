@@ -136,7 +136,10 @@ export const PLAIN = {
   checkCardHead: '처음 오신 분께',
   checkDone: '체크리스트 완료',
   toPlay: '놀이 화면에서 해 보기',
-  copyCmd: '명령 복사',
+  copyCmd: '첫 명령 복사',
+  /** 셸이 아니라 도구 안에서 치는 줄 앞에 붙는 표시 */
+  toolPrompt: '도구 안',
+  footer: { studio: 'Studio', source: '소스' },
   openInTerminal: '터미널에서 열기',
   copy: '복사',
   copied: '복사됨',

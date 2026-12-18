@@ -9,6 +9,7 @@ import {
   INTRO_CHECKLIST_LABEL,
   INTRO_COMMANDS,
   INTRO_COMMANDS_LABEL,
+  OFFICIAL_DOCS,
   PLAIN,
   PROMPT,
   SITE,
@@ -31,11 +32,11 @@ appStore.subscribe(() => {
   lastView = v
 })
 
-function CodeBox({ cmd }: { cmd: string }) {
+function CodeBox({ cmd, inTool }: { cmd: string; inTool?: boolean }) {
   return (
     <div className="pcode">
       <code>
-        <span className="ps">{PROMPT}</span> {cmd}
+        {inTool ? <span className="ps tool">{PLAIN.toolPrompt}</span> : <span className="ps">{PROMPT}</span>} {cmd}
       </code>
       <CopyButton className="pcopy" text={cmd} />
     </div>
@@ -62,7 +63,9 @@ export default function PlainScreen() {
   const checked = TODO.filter((t) => done.includes(t.key)).length
   const next = chapterOf(n + 1) ?? null
   const prev = n > 1 ? chapterOf(n - 1)! : null
-  const first = c ? `open ${c.n}` : 'help'
+  // 머리 「첫 명령 복사」: 진짜 터미널에 붙일 수 있는 그 장의 첫 셸 명령. 놀이 전용 명령(open 3 등)은 복사하지 않는다.
+  const firstStep = g?.steps.find((st) => !st.inTool)
+  const opener = c ? `open ${c.n}` : 'help'
   const go = (m: number) => appStore.openChapter(m)
 
   useEffect(() => {
@@ -171,8 +174,8 @@ export default function PlainScreen() {
           <div className="pm-head">
             {c && <span className="kick">{CHAPTER_WINDOW.kick(c.n)}</span>}
             <h1>{c ? c.t : INTRO.title}</h1>
-            <CopyButton className="gb" title={PLAIN.copyCmd} icon={<IcoCopy />} label={PLAIN.copyCmd} text={first} wrapLabel />
-            <button type="button" className="gb" title={PLAIN.openInTerminal} onClick={() => tryInTerminal(first)}>
+            {firstStep && <CopyButton className="gb" title={PLAIN.copyCmd} icon={<IcoCopy />} label={PLAIN.copyCmd} text={firstStep.cmd} wrapLabel />}
+            <button type="button" className="gb" title={PLAIN.openInTerminal} onClick={() => tryInTerminal(opener)}>
               <IcoTerm />
               <span>{PLAIN.openInTerminal}</span>
             </button>
@@ -229,7 +232,7 @@ export default function PlainScreen() {
                         {sec.example && (
                           <div className="pex">
                             <p className="pnote">{sec.example.note}</p>
-                            <CodeBox cmd={sec.example.cmd} />
+                            <CodeBox cmd={sec.example.cmd} inTool={sec.example.inTool} />
                           </div>
                         )}
                       </section>
@@ -258,11 +261,25 @@ export default function PlainScreen() {
                       <div>
                         <b>{s.title}</b>
                         {s.why && <span className="why">{s.why}</span>}
-                        <CodeBox cmd={s.cmd} />
+                        <CodeBox cmd={s.cmd} inTool={s.inTool} />
                       </div>
                     </li>
                   ))}
                 </ol>
+                {c.n === 3 && (
+                  <>
+                    <p className="plab">{OFFICIAL_DOCS.label}</p>
+                    <ul className="pdocs">
+                      {OFFICIAL_DOCS.items.map((d) => (
+                        <li key={d.name}>
+                          <a href={d.href} target="_blank" rel="noopener noreferrer">
+                            {d.name}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
                 <p className="plab">{c.n === 1 ? PLAIN.compareFirst : PLAIN.compareTools}</p>
                 <div className="ptbw">
                   <table className="ptb">
@@ -405,6 +422,15 @@ export default function PlainScreen() {
                 )}
               </nav>
             )}
+            <footer className="pfoot">
+              <a href="https://www.brainchild.studio" target="_blank" rel="noopener noreferrer">
+                {PLAIN.footer.studio}
+              </a>
+              <a href="https://github.com/brainchildStudio/type-to-make" target="_blank" rel="noopener noreferrer">
+                {PLAIN.footer.source}
+              </a>
+              <span>{OFFICIAL_DOCS.checked}</span>
+            </footer>
           </div>
         </section>
 

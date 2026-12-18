@@ -32,12 +32,12 @@ export const TERMINAL_UI = {
 export const CHIPS = ['help', 'ls', 'open 1', 'mkdir 연습', 'claude "정리해 줘"', 'clear']
 
 /** 탭 완성과 오타 추천에 쓰는 명령 이름 */
-export const KNOWN = ['night', 'day', 'help', 'ls', 'open', 'close', 'clear', 'hello', 'whoami', 'pwd', 'date', 'echo', 'cd', 'claude', 'codex', 'gemini', 'rm', 'sudo', 'exit', 'mkdir', 'touch', 'mess', 'ui', 'play']
+export const KNOWN = ['night', 'day', 'help', 'ls', 'open', 'close', 'clear', 'hello', 'whoami', 'pwd', 'date', 'echo', 'cd', 'claude', 'codex', 'agy', 'rm', 'sudo', 'exit', 'mkdir', 'touch', 'mess', 'ui', 'play']
 
 export const AI_TOOLS = {
   claude: { n: 'Claude Code', think: '생각 중' },
   codex: { n: 'Codex', think: '계획 세우는 중' },
-  gemini: { n: 'Gemini CLI', think: '바탕화면 읽는 중' },
+  agy: { n: 'Antigravity CLI', think: '바탕화면 읽는 중' },
 } as const
 export type AiTool = keyof typeof AI_TOOLS
 
@@ -76,7 +76,7 @@ export const HELP = {
     ['open 1', '1장 열기 (1부터 6까지)'],
     ['mkdir 연습', '바탕화면에 폴더 만들기'],
     ['touch 메모.txt', '바탕화면에 파일 만들기'],
-    ['claude "바탕화면 정리해 줘"', 'AI 흉내 (codex, gemini 도 돼요)'],
+    ['claude "바탕화면 정리해 줘"', 'AI 흉내 (codex, agy 도 돼요)'],
     ['rm 메모.txt', '만든 파일 지우기'],
     ['mess', '바탕화면 다시 어지럽히기'],
     ['clear', '화면 지우기'],

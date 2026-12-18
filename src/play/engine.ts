@@ -1158,7 +1158,7 @@ export function mountPlay(desk: HTMLElement, store: AppStore): () => void {
     },
     claude: (a) => ai('claude', a.join(' ')),
     codex: (a) => ai('codex', a.join(' ')),
-    gemini: (a) => ai('gemini', a.join(' ')),
+    agy: (a) => ai('agy', a.join(' ')),
   }
   async function prank() {
     locked = true

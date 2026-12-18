@@ -29,8 +29,8 @@ export const INTRO = {
   supplies: [
     { t: '컴퓨터', d: '맥, 윈도우, 리눅스 중 하나면 돼요', required: true },
     { t: '터미널 앱', d: '기본으로 설치된 터미널 앱이면 돼요', required: true },
-    { t: '도구별 계정', d: 'Claude Code, Codex, Gemini CLI 각각 로그인해요', required: true },
-    { t: 'Node', d: 'npm 으로 설치하는 도구에 필요해요. 22 이상을 권장해요', required: false },
+    { t: '도구별 계정', d: 'Claude Code, Codex, Antigravity CLI 각각 로그인해요', required: true },
+    { t: 'Node', d: 'Codex 를 npm 으로 설치할 때만 필요해요. LTS 버전이면 돼요', required: false },
   ] satisfies Supply[],
   /** 「필수」「선택」 꼬리표 */
   requiredTag: '필수',
