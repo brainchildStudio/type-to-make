@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from 'vitest'
 import { CHAPTERS, GUIDES, SCREEN_META, TODO, guideOf } from './content'
 import { installShortcuts } from './state/shortcuts'
-import { createAppStore, readInitialView } from './state/store'
+import { createAppStore, readInitialProgress, readInitialView, titleFor } from './state/store'
 
 describe('콘텐츠', () => {
   test('장은 여섯 개이고 번호가 1부터 이어짐', () => {
@@ -51,6 +51,23 @@ describe('스토어', () => {
     expect(readInitialView('', null, true)).toBe('plain')
     expect(readInitialView('', 'play', true)).toBe('play')
     expect(readInitialView('?view=play', null, true)).toBe('play')
+  })
+
+  test('진행은 저장값을 읽고, ?ch= 가 있으면 그 장으로 엶', () => {
+    const saved = JSON.stringify({ chapter: 2, seen: [1, 2], done: ['found', 'ls'] })
+    expect(readInitialProgress('', saved)).toEqual({ chapter: 2, seen: [1, 2], done: ['found', 'ls'] })
+    expect(readInitialProgress('?ch=4', saved)).toEqual({ chapter: 4, seen: [1, 2, 4], done: ['found', 'ls'] })
+    expect(readInitialProgress('?view=plain&ch=3', null)).toEqual({ chapter: 3, seen: [3] })
+    // 범위 밖 주소·깨진 저장값·이상한 칸은 버림
+    expect(readInitialProgress('?ch=9', null)).toEqual({})
+    expect(readInitialProgress('?ch=abc', saved).chapter).toBe(2)
+    expect(readInitialProgress('', '{깨짐')).toEqual({})
+    expect(readInitialProgress('', JSON.stringify({ chapter: 99, seen: [0, 3, 3, 7, 'x'], done: [1, 'ls'] }))).toEqual({ chapter: 0, seen: [3], done: ['ls'] })
+  })
+
+  test('탭 제목은 장마다 다름', () => {
+    expect(titleFor(0)).toBe('type-to-make | AI 를 터미널로 쓰는 법')
+    expect(titleFor(3)).toBe('3장 설치와 로그인 | type-to-make')
   })
 
   test('장 이동과 읽음 표시', () => {
