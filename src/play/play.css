@@ -1,3 +1,4 @@
+/*! 키캡 독 스타일은 Sohrab zia 「Figma Mechanical Toolbar Dock」(MIT, https://codepen.io/sohrabzia/pen/RNVemdm)을 고쳐 씀. 전문은 /third-party-notices.txt */
 /* 시안 v7 c.html 의 놀이 화면 규칙 모음. 바탕화면, 메뉴 막대, 키캡 독, 창, 터미널, 검색. */
 .desk{position:fixed;inset:0;overflow:hidden;user-select:none;--mb-h:34px;--u:1;color:var(--ink)}
 /* 바탕: 무광 차콜 + 비네트 + 그레인 */
